@@ -1,0 +1,129 @@
+/* ==============================
+   Timetable (Everytime Style)
+   ============================== */
+.timetable-card {
+  overflow: visible;
+}
+
+.timetable-container {
+  overflow-x: auto;
+}
+
+.et-wrap {
+  min-width: 540px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* 미니 시간표: min-width 해제 */
+.mini-tt-container .et-wrap {
+  min-width: 0;
+}
+
+.et-top {
+  display: grid;
+  grid-template-columns: 48px repeat(5, var(--day-col));
+  border-bottom: 2px solid var(--line);
+  background: #f8faff;
+}
+
+.corner {
+  padding: 10px 4px;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+  color: var(--muted);
+  border-right: 1px solid var(--line);
+}
+
+.day {
+  padding: 10px 4px;
+  font-size: 14px;
+  font-weight: 800;
+  text-align: center;
+  color: var(--text);
+  border-right: 1px solid var(--line);
+}
+
+.day:last-child {
+  border-right: none;
+}
+
+.et-body {
+  position: relative;
+}
+
+.et-grid {
+  display: grid;
+  grid-template-columns: 48px repeat(5, var(--day-col));
+}
+
+.time-label {
+  font-size: 11px;
+  color: var(--muted);
+  height: var(--hour-h);
+  display: flex;
+  align-items: flex-start;
+  padding: 5px 6px 0;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid #fff5f5;
+}
+
+.day-cell {
+  height: var(--hour-h);
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid #fff5f5;
+  position: relative;
+}
+
+.day-cell:last-child {
+  border-right: none;
+}
+
+/* half-hour divider */
+.day-cell::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  border-bottom: 1px dashed #eef1fb;
+}
+
+.courses-layer {
+  position: absolute;
+  top: 0;
+  left: 48px;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+}
+
+.course-block {
+  position: absolute;
+  border-radius: 8px;
+  padding: 6px 8px;
+  overflow: hidden;
+  pointer-events: auto;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+
+.course-block:hover {
+  opacity: 0.85;
+}
+
+.course-title {
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.35;
+  margin-bottom: 2px;
+  word-break: keep-all;
+}
+
+.course-meta {
+  font-size: 11px;
+  opacity: 0.75;
+  line-height: 1.3;
+}
+

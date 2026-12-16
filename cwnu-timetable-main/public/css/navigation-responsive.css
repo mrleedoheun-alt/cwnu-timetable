@@ -1,0 +1,174 @@
+/* ==============================
+   햄버거 버튼 / 사이드바 토글
+   ============================== */
+.sidebar-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-right: 12px;
+}
+
+.sidebar-close-btn {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 18px;
+  color: var(--muted);
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 6px;
+  line-height: 1;
+}
+.sidebar-close-btn:hover { background: var(--primary-light); color: var(--primary); }
+
+.hamburger-btn {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 22px;
+  color: var(--text);
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 8px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+.hamburger-btn:hover { background: var(--primary-light); color: var(--primary); }
+
+.page-header-title {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.sidebar-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.35);
+  z-index: 199;
+}
+.sidebar-overlay.active { display: block; }
+
+/* ==============================
+   모바일 반응형 (≤600px)
+   ============================== */
+@media (max-width: 600px) {
+
+  /* 햄버거 버튼 표시 */
+  .hamburger-btn      { display: block; }
+  .sidebar-close-btn  { display: block; }
+
+  /* 사이드바: 왼쪽에서 슬라이드인 */
+  .sidebar {
+    width: 240px;
+    transform: translateX(-100%);
+    transition: transform 0.25s ease;
+    z-index: 200;
+    border-right: 1px solid var(--line);
+    padding: 20px 0 16px;
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+  }
+
+  /* 콘텐츠 영역 */
+  .content {
+    margin-left: 0;
+    padding: 20px 14px 32px;
+  }
+
+  /* 페이지 헤더 */
+  .page-header {
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .page-header h1 { font-size: 20px; }
+
+  .header-actions {
+    width: 100%;
+    gap: 8px;
+  }
+
+  .info-chip-row { flex-wrap: wrap; }
+
+  .field.compact { flex-direction: row; align-items: center; gap: 6px; }
+  .field.compact label { white-space: nowrap; font-size: 12px; }
+  .field.compact select { flex: 1; font-size: 13px; }
+
+  /* 자동 생성 패널 */
+  .auto-gen-header { padding: 14px 16px; }
+  .auto-gen-body   { padding: 14px 16px; overflow-x: hidden; }
+  .ag-credit-row   { flex-direction: column; gap: 10px; }
+  .ag-credit-field { min-width: 0; width: 100%; }
+
+  .ag-pills { flex-wrap: wrap; gap: 6px; }
+  .ag-pill  { font-size: 12px; padding: 6px 10px; }
+
+  /* 추천 결과 */
+  .auto-results-grid { grid-template-columns: 1fr; }
+  .auto-result-card  { padding: 16px; }
+
+  /* 강의 탐색 */
+  .gen-grid { grid-template-columns: 1fr; }
+  .course-list { max-height: 45vh; }
+
+  .filter-row { flex-wrap: wrap; gap: 4px; }
+
+  /* 미니 시간표 */
+  .mini-tt-container { overflow-x: auto; }
+  .mini-tt-container .et-wrap { min-width: 340px; }
+
+  /* 나의 시간표 - 화면에 꽉 차게 (JS에서 dayCol 자동 계산) */
+  .timetable-container { overflow-x: visible; }
+  .et-wrap { min-width: 0; width: 100%; }
+  .time-label   { font-size: 9px; padding: 3px 2px 0; }
+  .day          { font-size: 12px; padding: 7px 2px; }
+  .corner       { font-size: 9px; padding: 7px 2px; }
+  .course-block { padding: 3px 4px; border-radius: 5px; }
+  .course-title { font-size: 9px; margin-bottom: 1px; }
+  .course-meta  { font-size: 8px; }
+
+  /* 전체 가로 스크롤 방지 */
+  html, body    { overflow-x: hidden; max-width: 100vw; }
+
+  /* 졸업요건 패널 - overflow 허용 (내부 스크롤 가능하도록) */
+  .auto-gen-wrap          { overflow: visible; }
+  .grad-req-wrap          { overflow: visible; }
+
+  /* 로드맵/교양 테이블: 패널 내부에서만 가로 스크롤 */
+  .rmap-scroll  {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin: 0 -16px;
+    padding: 0 16px;
+  }
+  .rmap-table   { min-width: 420px; font-size: 11px; }
+  .lib-table    { min-width: 0; width: 100%; font-size: 11px; }
+  .lib-table th,
+  .lib-table td { padding: 5px 6px; }
+  .lib-cat-th   { width: 52px; }
+  .lib-area-th  { width: 90px; }
+  .lib-status-th{ width: 44px; }
+
+  /* 카드 패딩 축소 */
+  .card         { padding: 16px 14px; }
+  .card-head    { margin-bottom: 12px; }
+
+  /* 담은 강의 / 액션 버튼 */
+  .gen-actions  { flex-direction: column; gap: 8px; }
+  .primary-btn.full,
+  .secondary-btn.full { font-size: 14px; padding: 12px; }
+
+  /* 설정 페이지 */
+  .form-grid    { grid-template-columns: 1fr; }
+
+  /* 로그인 */
+  .auth-bg      { padding: 20px 16px; }
+  .auth-card    { padding: 20px 16px; }
+  .auth-wrap    { gap: 20px; }
+}
+

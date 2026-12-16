@@ -1,0 +1,63 @@
+/* ==============================
+   Import Summary
+   ============================== */
+.import-summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+/* ==============================
+   Status badge
+   ============================== */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 20px;
+}
+
+.status-badge.ok {
+  background: #e3f7df;
+  color: #3a8a30;
+}
+
+.status-badge.warn {
+  background: #fff1d8;
+  color: #b07800;
+}
+
+/* 폴백 안내 배지 */
+.fallback-notice {
+  margin: 0 0 8px;
+  padding: 7px 12px;
+  background: #fff8e1;
+  border: 1px solid #ffe082;
+  border-radius: 8px;
+  font-size: 12px;
+  color: #7a5800;
+  font-weight: 500;
+}
+.fallback-notice.hidden { display: none; }
+
+/* ==============================
+   Info chip (header labels)
+   ============================== */
+.info-chip-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.info-chip {
+  background: var(--primary-light);
+  color: var(--primary);
+  font-size: 13px;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 20px;
+}
+

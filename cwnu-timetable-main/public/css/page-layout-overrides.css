@@ -1,0 +1,421 @@
+/* Final generator controls and classroom map stability */
+body[data-page="generate"] #gradePills,
+body[data-page="generate"] #stylePills {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+
+body[data-page="generate"] #stylePills {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 78px), 1fr));
+  padding: 4px;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  background: #f4f4f5;
+}
+
+body[data-page="generate"] #stylePills .style-pill,
+body[data-page="generate"] #gradePills .ag-pill {
+  width: 100%;
+  min-height: 34px;
+  padding: 0 8px;
+  border-radius: 12px;
+  border-color: transparent;
+  background: transparent;
+  color: #52525b;
+  font-size: 12px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+body[data-page="generate"] #stylePills .style-pill:not(.active) {
+  border-color: #e5e7eb;
+  background: #fff;
+}
+
+body[data-page="generate"] #gradePills .ag-pill {
+  border-color: #e5e7eb;
+  background: #fff;
+}
+
+body[data-page="generate"] #stylePills .style-pill:hover,
+body[data-page="generate"] #gradePills .ag-pill:hover {
+  background: #fff;
+  color: #111827;
+  border-color: transparent;
+}
+
+body[data-page="generate"] #stylePills .style-pill.active,
+body[data-page="generate"] #gradePills .ag-pill.active {
+  background: #111827;
+  color: #fff;
+  border-color: #111827;
+  box-shadow: 0 6px 14px rgba(15, 23, 42, 0.16);
+}
+
+body[data-page="generate"] .auto-gen-label em {
+  display: none;
+}
+
+body[data-page="classroom"] .map-rooms-split {
+  align-items: flex-start;
+}
+
+body[data-page="classroom"] .map-panel {
+  height: 500px;
+  min-height: 500px;
+  align-self: flex-start;
+}
+
+body[data-page="classroom"] #campusMap {
+  flex: 0 0 430px;
+  height: 430px !important;
+  min-height: 430px;
+}
+
+body[data-page="classroom"] .rooms-scroll {
+  height: 430px;
+}
+
+@media (max-width: 1100px) {
+  body[data-page="generate"] #autoGenBody,
+  body[data-page="generate"] .gen-grid {
+    grid-template-columns: 1fr;
+  }
+
+  body[data-page="classroom"] .map-panel {
+    height: 430px;
+    min-height: 430px;
+  }
+
+  body[data-page="classroom"] #campusMap {
+    flex-basis: 360px;
+    height: 360px !important;
+    min-height: 360px;
+  }
+}
+
+/* Classroom selection feedback and equal-height panels */
+body[data-page="classroom"] .map-rooms-split {
+  align-items: stretch;
+}
+
+body[data-page="classroom"] .map-panel,
+body[data-page="classroom"] .rooms-panel {
+  height: 500px;
+  min-height: 500px;
+}
+
+body[data-page="classroom"] .map-panel {
+  position: relative;
+}
+
+body[data-page="classroom"] .rooms-panel {
+  min-width: 0;
+  overflow: hidden;
+}
+
+body[data-page="classroom"] .rooms-panel-top {
+  flex: 0 0 auto;
+}
+
+body[data-page="classroom"] .rooms-scroll {
+  flex: 1 1 auto;
+  height: auto;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.map-focus-badge {
+  position: absolute;
+  left: 16px;
+  top: 58px;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-width: calc(100% - 32px);
+  padding: 10px 13px;
+  border-radius: 16px;
+  background: rgba(17, 24, 39, .92);
+  color: #fff;
+  box-shadow: 0 14px 34px rgba(15, 23, 42, .28);
+  backdrop-filter: blur(10px);
+  pointer-events: none;
+}
+
+.map-focus-badge.hidden {
+  display: none;
+}
+
+.map-focus-badge strong {
+  font-size: 14px;
+  line-height: 1.15;
+}
+
+.map-focus-badge span {
+  font-size: 11px;
+  color: rgba(255,255,255,.78);
+}
+
+.map-focus-badge.pop {
+  animation: mapBadgePop .62s cubic-bezier(.2,1.45,.35,1);
+}
+
+body[data-page="classroom"] .map-panel.map-focus-pop {
+  animation: mapPanelPop .55s ease-out;
+}
+
+body[data-page="classroom"] .campus-marker.selected {
+  animation: markerPop .7s cubic-bezier(.2,1.45,.35,1), markerPulse 1.4s ease-out infinite;
+  box-shadow: 0 0 0 5px rgba(37,99,235,.28), 0 8px 24px rgba(15,23,42,.34) !important;
+  transform: scale(1.34);
+}
+
+body[data-page="classroom"] .campus-marker.pin-selected {
+  width: 46px;
+  height: 46px;
+  border-radius: 50% 50% 50% 12px;
+  background: #2563eb !important;
+  border: 3px solid #fff !important;
+  color: #fff;
+  transform: rotate(-45deg) scale(1.22);
+  box-shadow: 0 0 0 7px rgba(37,99,235,.22), 0 14px 30px rgba(15,23,42,.34) !important;
+  z-index: 30;
+}
+
+body[data-page="classroom"] .campus-marker.pin-selected::after {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border-radius: 50%;
+  border: 2px solid rgba(255,255,255,.65);
+}
+
+.marker-pin-label {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  transform: rotate(45deg);
+  font-size: 12px;
+  font-weight: 950;
+  line-height: 1;
+}
+
+.marker-pin-caption {
+  position: absolute;
+  left: 50%;
+  top: -30px;
+  transform: translateX(-50%) rotate(45deg);
+  white-space: nowrap;
+  padding: 5px 9px;
+  border-radius: 999px;
+  background: #111827;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 900;
+  box-shadow: 0 8px 18px rgba(15,23,42,.22);
+}
+
+@keyframes mapBadgePop {
+  0% { opacity: 0; transform: translateY(-8px) scale(.88); }
+  55% { opacity: 1; transform: translateY(0) scale(1.05); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes mapPanelPop {
+  0% { box-shadow: 0 14px 40px rgba(15, 23, 42, 0.07); }
+  45% { box-shadow: 0 0 0 5px rgba(37,99,235,.16), 0 18px 46px rgba(15, 23, 42, .12); }
+  100% { box-shadow: 0 14px 40px rgba(15, 23, 42, 0.07); }
+}
+
+@keyframes markerPop {
+  0% { transform: rotate(-45deg) scale(.72); }
+  62% { transform: rotate(-45deg) scale(1.38); }
+  100% { transform: rotate(-45deg) scale(1.22); }
+}
+
+@keyframes markerPulse {
+  0% { box-shadow: 0 0 0 0 rgba(37,99,235,.44), 0 8px 24px rgba(15,23,42,.34); }
+  70% { box-shadow: 0 0 0 14px rgba(37,99,235,0), 0 8px 24px rgba(15,23,42,.34); }
+  100% { box-shadow: 0 0 0 0 rgba(37,99,235,0), 0 8px 24px rgba(15,23,42,.34); }
+}
+
+@media (max-width: 1100px) {
+  body[data-page="classroom"] .map-panel,
+  body[data-page="classroom"] .rooms-panel {
+    height: 430px;
+    min-height: 430px;
+  }
+
+  .map-focus-badge {
+    top: 52px;
+    left: 12px;
+    right: 12px;
+    max-width: none;
+  }
+}
+
+/* Generate page density */
+body[data-page="generate"] .auto-gen-wrap {
+  margin-bottom: 12px;
+}
+
+body[data-page="generate"] .auto-gen-header {
+  min-height: 58px;
+}
+
+body[data-page="generate"] #autoGenBody {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 16px 22px;
+  align-items: start;
+  padding: 14px 18px 16px;
+}
+
+body[data-page="generate"] #autoGenBody.hidden,
+body[data-page="generate"] #autoGenBody.collapsed {
+  display: none;
+}
+
+body[data-page="generate"] .auto-gen-row {
+  gap: 8px;
+  min-width: 0;
+}
+
+body[data-page="generate"] .ag-pills,
+body[data-page="generate"] .ag-checks {
+  gap: 6px;
+}
+
+body[data-page="generate"] .ag-pill {
+  padding: 7px 12px;
+  border-radius: 14px;
+  font-size: 12px;
+}
+
+body[data-page="generate"] .ag-credit-row {
+  gap: 8px;
+}
+
+body[data-page="generate"] .ag-credit-field {
+  min-width: 116px;
+}
+
+body[data-page="generate"] .ag-credit-input,
+body[data-page="generate"] .ag-credit-select {
+  height: 36px;
+  padding: 6px 9px;
+}
+
+body[data-page="generate"] .auto-gen-footer {
+  grid-column: 1 / -1;
+  align-self: stretch;
+  justify-content: flex-end;
+  border-top: 0;
+  padding-top: 0;
+}
+
+body[data-page="generate"] .auto-gen-btn {
+  height: 42px;
+  padding: 0 18px;
+  border-radius: 14px;
+  white-space: nowrap;
+}
+
+body[data-page="generate"] .gen-grid {
+  grid-template-columns: minmax(0, 1.35fr) minmax(390px, .85fr);
+  gap: 14px;
+}
+
+body[data-page="generate"] .gen-right {
+  gap: 12px;
+}
+
+body[data-page="generate"] .course-browser .card-head,
+body[data-page="generate"] .browser-search {
+  padding: 12px 16px;
+}
+
+body[data-page="generate"] .filter-section {
+  padding: 8px 12px;
+  gap: 6px;
+}
+
+body[data-page="generate"] .filter-pill {
+  padding: 5px 10px;
+  font-size: 12px;
+}
+
+body[data-page="generate"] .browser-meta {
+  padding: 7px 16px;
+}
+
+body[data-page="generate"] .course-list {
+  max-height: calc(100vh - 390px);
+  min-height: 380px;
+}
+
+body[data-page="generate"] .course-card {
+  padding: 11px 16px;
+}
+
+body[data-page="generate"] .card {
+  padding: 16px;
+}
+
+body[data-page="generate"] .mini-tt-container {
+  max-height: 430px;
+  overflow: auto;
+}
+
+body[data-page="generate"] .selected-list {
+  max-height: 210px;
+  overflow-y: auto;
+}
+
+/* Classroom building list interactions */
+.bld-acc-toggle {
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 9px;
+  background: #f4f4f5;
+  color: var(--muted);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: inherit;
+  flex-shrink: 0;
+}
+
+.bld-acc-toggle:hover {
+  background: #e0ecff;
+  color: #2563eb;
+}
+
+.bld-accordion-head {
+  cursor: pointer;
+}
+
+@media (max-width: 1100px) {
+  body[data-page="generate"] .gen-grid {
+    grid-template-columns: 1fr;
+  }
+
+  body[data-page="generate"] .course-list {
+    max-height: 45vh;
+    min-height: 260px;
+  }
+}
+
+@media (max-width: 760px) {
+  body[data-page="generate"] #autoGenBody {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
