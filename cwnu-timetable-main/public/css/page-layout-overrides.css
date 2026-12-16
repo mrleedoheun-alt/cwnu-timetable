@@ -7,7 +7,7 @@ body[data-page="generate"] #stylePills {
 }
 
 body[data-page="generate"] #stylePills {
-  grid-template-columns: repeat(7, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 78px), 1fr));
   padding: 4px;
   border: 1px solid #e5e7eb;
   border-radius: 16px;
@@ -26,6 +26,11 @@ body[data-page="generate"] #gradePills .ag-pill {
   font-size: 12px;
   font-weight: 900;
   white-space: nowrap;
+}
+
+body[data-page="generate"] #stylePills .style-pill:not(.active) {
+  border-color: #e5e7eb;
+  background: #fff;
 }
 
 body[data-page="generate"] #gradePills .ag-pill {
@@ -76,10 +81,6 @@ body[data-page="classroom"] .rooms-scroll {
   body[data-page="generate"] #autoGenBody,
   body[data-page="generate"] .gen-grid {
     grid-template-columns: 1fr;
-  }
-
-  body[data-page="generate"] #stylePills {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   body[data-page="classroom"] .map-panel {
@@ -269,9 +270,9 @@ body[data-page="generate"] .auto-gen-header {
 
 body[data-page="generate"] #autoGenBody {
   display: grid;
-  grid-template-columns: minmax(180px, .7fr) minmax(260px, 1.35fr) minmax(240px, 1fr) auto;
-  gap: 14px;
-  align-items: end;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 16px 22px;
+  align-items: start;
   padding: 14px 18px 16px;
 }
 
@@ -282,6 +283,7 @@ body[data-page="generate"] #autoGenBody.collapsed {
 
 body[data-page="generate"] .auto-gen-row {
   gap: 8px;
+  min-width: 0;
 }
 
 body[data-page="generate"] .ag-pills,
@@ -310,8 +312,9 @@ body[data-page="generate"] .ag-credit-select {
 }
 
 body[data-page="generate"] .auto-gen-footer {
+  grid-column: 1 / -1;
   align-self: stretch;
-  justify-content: center;
+  justify-content: flex-end;
   border-top: 0;
   padding-top: 0;
 }
@@ -400,7 +403,6 @@ body[data-page="generate"] .selected-list {
 }
 
 @media (max-width: 1100px) {
-  body[data-page="generate"] #autoGenBody,
   body[data-page="generate"] .gen-grid {
     grid-template-columns: 1fr;
   }
@@ -408,6 +410,12 @@ body[data-page="generate"] .selected-list {
   body[data-page="generate"] .course-list {
     max-height: 45vh;
     min-height: 260px;
+  }
+}
+
+@media (max-width: 760px) {
+  body[data-page="generate"] #autoGenBody {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 

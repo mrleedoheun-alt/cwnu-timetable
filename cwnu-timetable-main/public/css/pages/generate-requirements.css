@@ -27,7 +27,7 @@
 
 .completed-search-wrap {
   flex: 1;
-  position: relative;
+  min-width: 0;
 }
 
 .completed-search-inp {
@@ -47,21 +47,26 @@
 }
 
 .completed-suggestions {
-  position: absolute;
-  top: calc(100% + 4px);
-  left: 0; right: 0;
+  margin-top: 4px;
+  max-height: min(320px, 50vh);
+  overflow-y: auto;
   background: #fff;
   border: 1px solid var(--line);
   border-radius: 10px;
   box-shadow: 0 6px 20px rgba(0,0,0,0.1);
-  z-index: 200;
-  overflow: hidden;
+}
+
+.completed-suggestions:empty {
+  display: none;
 }
 
 .completed-sug-item {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  overflow-wrap: anywhere;
   padding: 10px 14px;
   cursor: pointer;
   border-bottom: 1px solid #f5f5f5;
@@ -934,3 +939,63 @@
   transform: translateX(-50%) translateY(0);
 }
 
+.completed-course-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 4px;
+  cursor: pointer;
+}
+
+.completed-course-check input {
+  flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: #2563eb;
+  cursor: inherit;
+}
+
+.completed-course-check:has(input:disabled) {
+  cursor: default;
+}
+
+.rmap-course .completed-course-check {
+  flex: 1;
+}
+
+.lib-check-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.lib-check-options .completed-course-check {
+  max-width: 100%;
+  padding: 4px 8px;
+  border: 1px solid #dce4f4;
+  border-radius: 8px;
+  background: #f7f9ff;
+  overflow-wrap: anywhere;
+}
+
+.lib-check-options .completed-course-check:hover {
+  border-color: #93b4f8;
+}
+.grad-edit-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+#gradEditActions:not([hidden]) {
+  display: flex;
+  gap: 8px;
+}
+
+#gradEditStatus {
+  font-size: 13px;
+}

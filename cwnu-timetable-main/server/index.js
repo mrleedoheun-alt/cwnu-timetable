@@ -21,6 +21,7 @@ const courses = require('./routes/courses');
 const library = require('./routes/library');
 const maps = require('./routes/maps');
 const { warmCurrentSemester } = require('./courses/cache');
+const { initializeSocialStorage } = require('./storage/social');
 
 const MIME = {
   html: 'text/html; charset=utf-8',
@@ -69,6 +70,7 @@ const server = http.createServer(async (req, res) => {
 });
 
 
+initializeSocialStorage();
 server.listen(PORT, () => {
   console.log(`서버 실행중: http://localhost:${PORT}`);
   warmCurrentSemester();

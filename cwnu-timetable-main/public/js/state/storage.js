@@ -66,9 +66,11 @@ function loadState() {
     return state;
   } catch { return base; }
 }
+function saveLocalState(s) {
+  if (s.studentId) localStorage.setItem(STATE_PREFIX + s.studentId, JSON.stringify(s));
+}
 function saveState(s) {
-  if (!s.studentId) return;
-  localStorage.setItem(STATE_PREFIX + s.studentId, JSON.stringify(s));
+  saveLocalState(s);
   return syncStateToServer(s);
 }
 

@@ -11,7 +11,7 @@
       "state": {
         "studentId": "20233065",
         "department": "정보통신공학과",
-        "year": "2023",
+        "year": "2026",
         "semester": "1학기",
         "totalCredits": 0,
         "prevGpa": 3.6,
@@ -27,7 +27,7 @@
         "shareTimetable": false
       },
       "createdAt": "2026-12-16T19:30:33.461Z",
-      "updatedAt": "2026-12-16T19:30:48.874Z"
+      "updatedAt": "2026-12-16T19:38:29.007Z"
     }
   }
 }

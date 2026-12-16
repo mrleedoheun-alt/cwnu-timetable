@@ -1041,11 +1041,64 @@ function showToast(msg) {
 /* ============================================================
    졸업요건 현황 패널
    ============================================================ */
+let gradEditDraft = null;
+
 function setupGradReqPanel(state) {
   const toggle  = document.getElementById('gradReqToggle');
   const body    = document.getElementById('gradReqBody');
   const chevron = document.getElementById('gradReqChevron');
   if (!toggle) return;
+  const content = document.getElementById('gradReqContent');
+  const edit = document.getElementById('gradEdit');
+  const actions = document.getElementById('gradEditActions');
+  const cancel = document.getElementById('gradEditCancel');
+  const save = document.getElementById('gradEditSave');
+  const status = document.getElementById('gradEditStatus');
+  let saving = false;
+
+  const closeEditor = message => {
+    gradEditDraft = null;
+    actions.hidden = true;
+    edit.hidden = false;
+    status.textContent = message;
+    renderGradReq(state);
+    edit.focus({ preventScroll: true });
+  };
+
+  edit.hidden = !_gradReqs?.[state.department];
+  edit.addEventListener('click', () => {
+    gradEditDraft = {
+      completedCourses: [...(state.completedCourses || [])],
+      retakeCourses: [...(state.retakeCourses || [])]
+    };
+    edit.hidden = true;
+    actions.hidden = false;
+    status.textContent = '이수한 과목을 체크한 뒤 수정완료를 누르세요.';
+    renderGradReq(state);
+    save.focus({ preventScroll: true });
+  });
+  cancel.addEventListener('click', () => {
+    if (!saving) closeEditor('');
+  });
+  save.addEventListener('click', async () => {
+    if (!gradEditDraft || saving) return;
+    saving = true;
+    save.disabled = cancel.disabled = content.inert = true;
+    status.textContent = '저장 중…';
+    try {
+      await syncStateToServer({ ...state, ...gradEditDraft });
+      Object.assign(state, gradEditDraft);
+      saveLocalState(state);
+      closeEditor('이수 현황을 저장했습니다.');
+      document.getElementById('completedSection')?.dispatchEvent(new Event('completed-courses-change'));
+    } catch (error) {
+      status.textContent = '저장하지 못했습니다. 연결을 확인한 뒤 다시 시도해 주세요.';
+      console.warn('[completion] save failed:', error);
+    } finally {
+      saving = false;
+      save.disabled = cancel.disabled = content.inert = false;
+    }
+  });
 
   toggle.addEventListener('click', () => {
     const open = !body.classList.contains('hidden');
@@ -1053,10 +1106,29 @@ function setupGradReqPanel(state) {
     if (chevron) chevron.textContent = open ? '▶' : '▼';
   });
 
+  content.addEventListener('change', event => {
+    const checkbox = event.target.closest('input[data-completed-course]');
+    if (!checkbox || !gradEditDraft || saving) return;
+    const name = checkbox.dataset.completedCourse;
+    const key = name.trim().toLowerCase();
+    const matches = value => value.trim().toLowerCase() === key;
+    gradEditDraft.completedCourses = gradEditDraft.completedCourses.filter(value => !matches(value));
+    if (checkbox.checked) {
+      gradEditDraft.completedCourses.push(name);
+      gradEditDraft.retakeCourses = gradEditDraft.retakeCourses.filter(value => !matches(value));
+    }
+    renderGradReq(state);
+    const next = [...event.currentTarget.querySelectorAll('input[data-completed-course]')]
+      .find(input => input.dataset.completedCourse === name && !input.disabled);
+    next?.focus({ preventScroll: true });
+  });
+
   renderGradReq(state);
 }
 
 function renderGradReq(state) {
+  const editing = gradEditDraft !== null;
+  if (editing) state = { ...state, ...gradEditDraft };
   const content = document.getElementById('gradReqContent');
   const badge   = document.getElementById('gradTotalBadge');
   if (!content) return;
@@ -1080,6 +1152,19 @@ function renderGradReq(state) {
   const pastCourses  = getPastTimetableCourseNames(state);
   const retakeSet    = new Set((state.retakeCourses   || []).map(n => n.trim().toLowerCase()));
   const selected     = _selected || [];
+  const confirmed = new Set([...completed, ...pastCourses].filter(name => !retakeSet.has(name)));
+  const courseCheckbox = (name, label = name) => {
+    const key = name.trim().toLowerCase();
+    const checked = confirmed.has(key);
+    const auto = checked && pastCourses.has(key) && !completed.has(key);
+    const safeName = esc(name.replace(/&/g, '&amp;'));
+    const safeLabel = esc(label.replace(/&/g, '&amp;'));
+    if (!editing) return safeLabel;
+    return `<label class="completed-course-check"${auto ? ' title="지난 학기 시간표에서 자동 반영"' : ''}>
+      <input type="checkbox" data-completed-course="${safeName}" aria-label="${safeName} 이수 완료"${checked ? ' checked' : ''}${auto ? ' disabled' : ''}>
+      <span>${safeLabel}</span>
+    </label>`;
+  };
 
   // 모든 이수 과목 = 수동완료 + 지난학기 자동완료 + 현재 선택중 (단, 재수강 과목 제외)
   const allTaken = new Set([
@@ -1254,7 +1339,7 @@ function renderGradReq(state) {
               : '';
             return `<div class="${cls}" title="${item.name} · ${item.credits}학점">
               ${badge}
-              <span class="rmap-name">${item.name}</span>
+              ${editing ? courseCheckbox(item.name) : `<span class="rmap-name">${courseCheckbox(item.name)}</span>`}
               <span class="rmap-cr">${item.credits}학점</span>
               ${status}
             </div>`;
@@ -1289,6 +1374,13 @@ function renderGradReq(state) {
 
   /* ── 교양 이수 현황 테이블 ── */
   const makeLiberalTable = () => {
+    const liberalOptions = new Map();
+    for (const course of _allCourses) {
+      if (course.type !== 'liberal' || !course.subtitle) continue;
+      if (!liberalOptions.has(course.subtitle)) liberalOptions.set(course.subtitle, new Set());
+      liberalOptions.get(course.subtitle).add(course.name);
+    }
+    const optionsFor = area => [...(liberalOptions.get(area) || [])];
     const HWAKDAE_AREAS = ['언어의세계', '소양교육'];
 
     // liberal_areas 맵 (이름 → {courses, credits}) — all_grad_reqs.json에서
@@ -1301,7 +1393,7 @@ function renderGradReq(state) {
       const seen = new Set();
 
       // 1) subtitle 기준 (기존 방식)
-      for (const name of allTaken) {
+      for (const name of confirmed) {
         const c = _allCourses.find(x => x.name.trim().toLowerCase() === name && x.type === 'liberal' && x.subtitle === subtitle);
         if (c && !seen.has(c.name)) { seen.add(c.name); result.push({ ...c, status: 'done' }); }
       }
@@ -1316,7 +1408,7 @@ function renderGradReq(state) {
       const areaInfo = liberalAreasMap[areaName];
       if (areaInfo) {
         const baseSet = new Set(areaInfo.courses.map(n => baseName(n)));
-        for (const name of allTaken) {
+        for (const name of confirmed) {
           if (baseSet.has(baseName(name)) && !seen.has(name)) {
             const c = _allCourses.find(x => x.name.trim().toLowerCase() === name);
             const displayName = areaInfo.courses.find(n => baseName(n) === baseName(name)) || name;
@@ -1340,7 +1432,7 @@ function renderGradReq(state) {
     const findTakenBySubtitle = (subtitle) => {
       const result = [];
       const seen = new Set();
-      for (const name of allTaken) {
+      for (const name of confirmed) {
         const c = _allCourses.find(x => x.name.trim().toLowerCase() === name && x.type === 'liberal' && x.subtitle === subtitle);
         if (c && !seen.has(c.name)) { seen.add(c.name); result.push({ ...c, status: 'done' }); }
       }
@@ -1356,7 +1448,7 @@ function renderGradReq(state) {
       const retake = retakeSet.has(c.name.trim().toLowerCase());
       const cls = retake ? 'lib-tag retake' : c.status === 'inProgress' ? 'lib-tag prog' : 'lib-tag done';
       const icon = retake ? '🔄' : c.status === 'inProgress' ? '' : '✓';
-      return `<span class="${cls}">${icon} ${c.name}<span class="lib-tag-cr">${c.credits}학점</span></span>`;
+      return `<span class="${cls}">${icon} ${courseCheckbox(c.name)}<span class="lib-tag-cr">${c.credits}학점</span></span>`;
     };
 
     const statusCell = (taken, required) => {
@@ -1380,18 +1472,22 @@ function renderGradReq(state) {
 
     // 균형교양 rows
     const gyunRows = REQUIRED_GYUNHYUNG_AREAS.map(area => ({
-      area, minCr: null, taken: findTakenBySubtitle(area), required: true, hintCourses: []
+      area, minCr: null, taken: findTakenBySubtitle(area), required: true, hintCourses: optionsFor(area)
     }));
 
     // 확대교양 rows
     const hwakRows = HWAKDAE_AREAS.map(area => ({
-      area, minCr: null, taken: findTakenBySubtitle(area), required: false, hintCourses: []
+      area, minCr: null, taken: findTakenBySubtitle(area), required: false, hintCourses: optionsFor(area)
     }));
 
     const renderRows = (rows, catLabel, catNote, rowspan) => rows.map((row, i) => {
-      const hintHtml = (!row.taken.length && row.hintCourses.length)
-        ? `<div class="lib-hint-courses">이수 가능: ${row.hintCourses.map(n => `<span class="lib-hint-tag">${n}</span>`).join('')}</div>`
-        : '';
+      const takenNames = new Set(row.taken.map(course => baseName(course.name)));
+      const options = row.hintCourses.filter(name => !takenNames.has(baseName(name)));
+      const hintHtml = editing && options.length
+        ? `<div class="lib-check-options">${options.map(name => courseCheckbox(name)).join('')}</div>`
+        : !editing && catLabel === '기초교양' && !row.taken.length && options.length
+          ? `<div class="lib-hint-courses">이수 가능: ${options.map(name => `<span class="lib-hint-tag">${courseCheckbox(name)}</span>`).join('')}</div>`
+          : '';
       return `
       <tr class="${row.taken.length ? 'lib-row-done' : 'lib-row'}">
         ${i === 0 ? `<td class="lib-cat-cell" rowspan="${rowspan}">${catLabel}${catNote ? `<br><small>${catNote}</small>` : ''}</td>` : ''}
@@ -1442,7 +1538,7 @@ function renderGradReq(state) {
     const rows = recList.map(r => {
       const nameLower = baseName(r.name);
       // 이수 여부: allTaken 또는 현재 선택
-      const doneName = Array.from(allTaken).find(n => baseName(n) === nameLower);
+      const doneName = Array.from(confirmed).find(n => baseName(n) === nameLower);
       const inProgressCourse = selected.find(c => baseName(c.name) === nameLower);
       const retake = doneName ? retakeSet.has(doneName) : false;
       const done = !retake && !!doneName;
@@ -1456,7 +1552,7 @@ function renderGradReq(state) {
 
       return `
         <tr class="${done ? 'lib-row-done' : 'lib-row'}">
-          <td class="lib-area-cell">${r.name}<br><small class="lib-cr-hint">${r.credits}학점</small></td>
+          <td class="lib-area-cell">${courseCheckbox(doneName ? (state.completedCourses || []).find(name => name.trim().toLowerCase() === doneName) || doneName : r.name, r.name)}<br><small class="lib-cr-hint">${r.credits}학점</small></td>
           <td class="lib-area-cell rec-lib-area">${r.area}</td>
           <td class="lib-status-cell">${statusHtml}</td>
         </tr>`;
@@ -1464,7 +1560,7 @@ function renderGradReq(state) {
 
     const doneCount = recList.filter(r => {
       const n = baseName(r.name);
-      const dn = Array.from(allTaken).find(x => baseName(x) === n);
+      const dn = Array.from(confirmed).find(x => baseName(x) === n);
       return dn && !retakeSet.has(dn);
     }).length + selected.filter(c => recList.some(r => baseName(r.name) === baseName(c.name))).length;
 
@@ -1552,6 +1648,15 @@ function renderGradReq(state) {
 /* ============================================================
    추천 제외 과목 관리
    ============================================================ */
+function findSelectableCourses(query) {
+  const names = new Set();
+  return _allCourses.filter(course => {
+    if (!course.name.toLowerCase().includes(query) || names.has(course.name)) return false;
+    names.add(course.name);
+    return true;
+  });
+}
+
 function setupExcludedCourses(state) {
   const section    = document.getElementById('excludedSection');
   const toggle     = document.getElementById('excludedToggle');
@@ -1600,10 +1705,7 @@ function setupExcludedCourses(state) {
     debounceTimer = setTimeout(() => {
       const q = searchInp.value.trim().toLowerCase();
       if (!q) { suggestions.innerHTML = ''; return; }
-      const matches = _allCourses
-        .filter(c => c.name.toLowerCase().includes(q))
-        .reduce((acc, c) => { if (!acc.find(x => x.name === c.name)) acc.push(c); return acc; }, [])
-        .slice(0, 8);
+      const matches = findSelectableCourses(q);
       if (!matches.length) { suggestions.innerHTML = ''; return; }
       suggestions.innerHTML = matches.map(c => `
         <div class="completed-sug-item" data-name="${esc(c.name)}">
@@ -1707,10 +1809,7 @@ function setupPinnedCourses(state) {
     debounceTimer = setTimeout(() => {
       const q = searchInp.value.trim().toLowerCase();
       if (!q) { suggestions.innerHTML = ''; return; }
-      const matches = _allCourses
-        .filter(c => c.name.toLowerCase().includes(q))
-        .reduce((acc, c) => { if (!acc.find(x => x.name === c.name)) acc.push(c); return acc; }, [])
-        .slice(0, 8);
+      const matches = findSelectableCourses(q);
       if (!matches.length) { suggestions.innerHTML = ''; return; }
       suggestions.innerHTML = matches.map(c => {
         const slotText = (c.slots || []).map(s => `${DAY_NAMES[s.day]} ${s.start}–${s.end}`).join(' / ');
@@ -1859,6 +1958,7 @@ function setupCompletedCourses(state) {
     }
   });
 
+  section.addEventListener('completed-courses-change', renderList);
   renderList();
 }
 
