@@ -1,0 +1,67 @@
+/* ==============================
+   Cards
+   ============================== */
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  box-shadow: var(--shadow);
+}
+
+.card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.card-head h2 {
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.small-note {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.settings-share-box {
+  margin-top: 18px;
+  padding: 14px;
+  border: 1.5px solid var(--line);
+  border-radius: 8px;
+  background: #f8fafc;
+}
+
+.toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  cursor: pointer;
+}
+
+.toggle-row span {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.toggle-row strong {
+  font-size: 14px;
+  color: var(--text);
+}
+
+.toggle-row small {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.toggle-row input[type="checkbox"] {
+  width: 42px;
+  height: 24px;
+  flex: 0 0 auto;
+  accent-color: var(--primary);
+}
+

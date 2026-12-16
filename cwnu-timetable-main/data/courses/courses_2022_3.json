@@ -1,0 +1,1368 @@
+[
+  {
+    "name": "대학영어Ⅰ",
+    "type": "liberal",
+    "category": "기초교양",
+    "subtitle": "글로벌의사소통",
+    "department": "",
+    "dept_code": "",
+    "course_code": "GEA8704",
+    "credits": 2,
+    "professor": "정영애",
+    "section": "00",
+    "eligible_years": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "slots": [
+      {
+        "day": 0,
+        "start": "09:00",
+        "end": "11:00",
+        "room": "동백406"
+      },
+      {
+        "day": 1,
+        "start": "09:00",
+        "end": "11:00",
+        "room": "동백406"
+      },
+      {
+        "day": 2,
+        "start": "09:00",
+        "end": "11:00",
+        "room": "동백406"
+      },
+      {
+        "day": 3,
+        "start": "09:00",
+        "end": "11:00",
+        "room": "동백406"
+      },
+      {
+        "day": 4,
+        "start": "09:00",
+        "end": "11:00",
+        "room": "동백406"
+      }
+    ],
+    "online": false
+  },
+  {
+    "name": "한국의역사와기억",
+    "type": "liberal",
+    "category": "균형교양",
+    "subtitle": "인문예술",
+    "department": "",
+    "dept_code": "",
+    "course_code": "GEA8513",
+    "credits": 3,
+    "professor": "도진순",
+    "section": "00",
+    "eligible_years": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "slots": [],
+    "online": true
+  },
+  {
+    "name": "통합창원시도시인문학의이해",
+    "type": "liberal",
+    "category": "균형교양",
+    "subtitle": "인문예술",
+    "department": "",
+    "dept_code": "",
+    "course_code": "GEA7503",
+    "credits": 3,
+    "professor": "조형규",
+    "section": "00",
+    "eligible_years": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "slots": [],
+    "online": true
+  },
+  {
+    "name": "국제관계의이해",
+    "type": "liberal",
+    "category": "균형교양",
+    "subtitle": "사회와문화",
+    "department": "",
+    "dept_code": "",
+    "course_code": "GEA3009",
+    "credits": 3,
+    "professor": "이진우",
+    "section": "00",
+    "eligible_years": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "slots": [
+      {
+        "day": 0,
+        "start": "13:30",
+        "end": "16:30",
+        "room": "B21116"
+      },
+      {
+        "day": 1,
+        "start": "13:30",
+        "end": "16:30",
+        "room": "B21116"
+      },
+      {
+        "day": 2,
+        "start": "13:30",
+        "end": "16:30",
+        "room": "B21116"
+      },
+      {
+        "day": 3,
+        "start": "13:30",
+        "end": "16:30",
+        "room": "B21116"
+      },
+      {
+        "day": 4,
+        "start": "13:30",
+        "end": "16:30",
+        "room": "B21116"
+      }
+    ],
+    "online": false
+  },
+  {
+    "name": "현대생활과보험",
+    "type": "liberal",
+    "category": "균형교양",
+    "subtitle": "사회와문화",
+    "department": "",
+    "dept_code": "",
+    "course_code": "GEA3048",
+    "credits": 3,
+    "professor": "김흥기",
+    "section": "00",
+    "eligible_years": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "slots": [],
+    "online": true
+  },
+  {
+    "name": "인체와질병",
+    "type": "liberal",
+    "category": "균형교양",
+    "subtitle": "자연과학기술의이해",
+    "department": "",
+    "dept_code": "",
+    "course_code": "GEA4009",
+    "credits": 3,
+    "professor": "조용권",
+    "section": "00",
+    "eligible_years": [],
+    "slots": [],
+    "online": true
+  },
+  {
+    "name": "수학및연습1",
+    "type": "liberal",
+    "category": "균형교양",
+    "subtitle": "자연과학기술의이해",
+    "department": "",
+    "dept_code": "",
+    "course_code": "GEA7001",
+    "credits": 3,
+    "professor": "고선평",
+    "section": "00",
+    "eligible_years": [
+      2,
+      3,
+      4
+    ],
+    "slots": [
+      {
+        "day": 0,
+        "start": "09:00",
+        "end": "12:00",
+        "room": "32401"
+      },
+      {
+        "day": 1,
+        "start": "09:00",
+        "end": "12:00",
+        "room": "32401"
+      },
+      {
+        "day": 2,
+        "start": "09:00",
+        "end": "12:00",
+        "room": "32401"
+      },
+      {
+        "day": 3,
+        "start": "09:00",
+        "end": "12:00",
+        "room": "32401"
+      },
+      {
+        "day": 4,
+        "start": "09:00",
+        "end": "12:00",
+        "room": "32401"
+      }
+    ],
+    "online": false
+  },
+  {
+    "name": "수학및연습2",
+    "type": "liberal",
+    "category": "균형교양",
+    "subtitle": "자연과학기술의이해",
+    "department": "",
+    "dept_code": "",
+    "course_code": "GEA7002",
+    "credits": 3,
+    "professor": "박찬호",
+    "section": "00",
+    "eligible_years": [
+      2,
+      3,
+      4
+    ],
+    "slots": [
+      {
+        "day": 0,
+        "start": "13:30",
+        "end": "16:30",
+        "room": "32401"
+      },
+      {
+        "day": 1,
+        "start": "13:30",
+        "end": "16:30",
+        "room": "32401"
+      },
+      {
+        "day": 2,
+        "start": "13:30",
+        "end": "16:30",
+        "room": "32401"
+      },
+      {
+        "day": 3,
+        "start": "13:30",
+        "end": "16:30",
+        "room": "32401"
+      },
+      {
+        "day": 4,
+        "start": "13:30",
+        "end": "16:30",
+        "room": "32401"
+      }
+    ],
+    "online": false
+  },
+  {
+    "name": "국제관계의이해",
+    "type": "major",
+    "category": "균형교양",
+    "subtitle": "",
+    "department": "국제관계학과",
+    "dept_code": "208",
+    "course_code": "GEA3009",
+    "credits": 3,
+    "professor": "이진우",
+    "section": "00",
+    "eligible_years": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "slots": [
+      {
+        "day": 0,
+        "start": "13:30",
+        "end": "16:30",
+        "room": "B21116"
+      },
+      {
+        "day": 1,
+        "start": "13:30",
+        "end": "16:30",
+        "room": "B21116"
+      },
+      {
+        "day": 2,
+        "start": "13:30",
+        "end": "16:30",
+        "room": "B21116"
+      },
+      {
+        "day": 3,
+        "start": "13:30",
+        "end": "16:30",
+        "room": "B21116"
+      },
+      {
+        "day": 4,
+        "start": "13:30",
+        "end": "16:30",
+        "room": "B21116"
+      }
+    ]
+  },
+  {
+    "name": "수학및연습1",
+    "type": "major",
+    "category": "균형교양",
+    "subtitle": "",
+    "department": "수학과",
+    "dept_code": "380",
+    "course_code": "GEA7001",
+    "credits": 3,
+    "professor": "고선평",
+    "section": "00",
+    "eligible_years": [
+      2,
+      3,
+      4
+    ],
+    "slots": [
+      {
+        "day": 0,
+        "start": "09:00",
+        "end": "12:00",
+        "room": "32401"
+      },
+      {
+        "day": 1,
+        "start": "09:00",
+        "end": "12:00",
+        "room": "32401"
+      },
+      {
+        "day": 2,
+        "start": "09:00",
+        "end": "12:00",
+        "room": "32401"
+      },
+      {
+        "day": 3,
+        "start": "09:00",
+        "end": "12:00",
+        "room": "32401"
+      },
+      {
+        "day": 4,
+        "start": "09:00",
+        "end": "12:00",
+        "room": "32401"
+      }
+    ]
+  },
+  {
+    "name": "수학및연습2",
+    "type": "major",
+    "category": "균형교양",
+    "subtitle": "",
+    "department": "수학과",
+    "dept_code": "380",
+    "course_code": "GEA7002",
+    "credits": 3,
+    "professor": "박찬호",
+    "section": "00",
+    "eligible_years": [
+      2,
+      3,
+      4
+    ],
+    "slots": [
+      {
+        "day": 0,
+        "start": "13:30",
+        "end": "16:30",
+        "room": "32401"
+      },
+      {
+        "day": 1,
+        "start": "13:30",
+        "end": "16:30",
+        "room": "32401"
+      },
+      {
+        "day": 2,
+        "start": "13:30",
+        "end": "16:30",
+        "room": "32401"
+      },
+      {
+        "day": 3,
+        "start": "13:30",
+        "end": "16:30",
+        "room": "32401"
+      },
+      {
+        "day": 4,
+        "start": "13:30",
+        "end": "16:30",
+        "room": "32401"
+      }
+    ]
+  },
+  {
+    "name": "항체공학실험",
+    "type": "major",
+    "category": "전공선택",
+    "subtitle": "",
+    "department": "생명보건학부",
+    "dept_code": "315",
+    "course_code": "BHA1017",
+    "credits": 3,
+    "professor": "김진규",
+    "section": "00",
+    "eligible_years": [
+      3,
+      4
+    ],
+    "slots": [
+      {
+        "day": 0,
+        "start": "13:30",
+        "end": "18:00",
+        "room": "35210"
+      },
+      {
+        "day": 1,
+        "start": "13:30",
+        "end": "18:00",
+        "room": "35210"
+      },
+      {
+        "day": 2,
+        "start": "13:30",
+        "end": "18:00",
+        "room": "35210"
+      },
+      {
+        "day": 3,
+        "start": "13:30",
+        "end": "18:00",
+        "room": "35210"
+      },
+      {
+        "day": 4,
+        "start": "13:30",
+        "end": "18:00",
+        "room": "35210"
+      }
+    ]
+  },
+  {
+    "name": "수질관리학",
+    "type": "major",
+    "category": "전공선택",
+    "subtitle": "",
+    "department": "생명보건학부",
+    "dept_code": "315",
+    "course_code": "BHA2020",
+    "credits": 3,
+    "professor": "백도현",
+    "section": "00",
+    "eligible_years": [
+      3,
+      4
+    ],
+    "slots": [
+      {
+        "day": 0,
+        "start": "13:30",
+        "end": "16:30",
+        "room": "35102"
+      },
+      {
+        "day": 1,
+        "start": "13:30",
+        "end": "16:30",
+        "room": "35102"
+      },
+      {
+        "day": 2,
+        "start": "13:30",
+        "end": "16:30",
+        "room": "35102"
+      },
+      {
+        "day": 3,
+        "start": "13:30",
+        "end": "16:30",
+        "room": "35102"
+      },
+      {
+        "day": 4,
+        "start": "13:30",
+        "end": "16:30",
+        "room": "35102"
+      }
+    ]
+  },
+  {
+    "name": "엔터프라이즈디자인(USG공유대학 E-Mobility 전공 수강가능)",
+    "type": "major",
+    "category": "공전",
+    "subtitle": "",
+    "department": "RISE사업단",
+    "dept_code": "712",
+    "course_code": "SFA5116",
+    "credits": 3,
+    "professor": "장기봉,박홍규,고웅,김태규",
+    "section": "00",
+    "eligible_years": [
+      3,
+      4
+    ],
+    "slots": [
+      {
+        "day": 0,
+        "start": "09:30",
+        "end": "15:00",
+        "room": ""
+      },
+      {
+        "day": 1,
+        "start": "09:30",
+        "end": "15:00",
+        "room": ""
+      },
+      {
+        "day": 2,
+        "start": "09:30",
+        "end": "15:00",
+        "room": ""
+      },
+      {
+        "day": 3,
+        "start": "09:30",
+        "end": "15:00",
+        "room": ""
+      },
+      {
+        "day": 4,
+        "start": "09:30",
+        "end": "15:00",
+        "room": ""
+      }
+    ]
+  },
+  {
+    "name": "프로젝트디자인BasicⅠ(USG공유대학 스마트기계설계해석전공 수강가능)",
+    "type": "major",
+    "category": "공전",
+    "subtitle": "",
+    "department": "RISE사업단",
+    "dept_code": "712",
+    "course_code": "SFA5210",
+    "credits": 3,
+    "professor": "김석",
+    "section": "00",
+    "eligible_years": [
+      3,
+      4
+    ],
+    "slots": [
+      {
+        "day": 0,
+        "start": "09:30",
+        "end": "15:00",
+        "room": ""
+      },
+      {
+        "day": 1,
+        "start": "09:30",
+        "end": "15:00",
+        "room": ""
+      },
+      {
+        "day": 2,
+        "start": "09:30",
+        "end": "15:00",
+        "room": ""
+      },
+      {
+        "day": 3,
+        "start": "09:30",
+        "end": "15:00",
+        "room": ""
+      },
+      {
+        "day": 4,
+        "start": "09:30",
+        "end": "15:00",
+        "room": ""
+      }
+    ]
+  },
+  {
+    "name": "프로젝트디자인BasicⅡ(USG공유대학 스마트기계설계해석전공 수강가능)",
+    "type": "major",
+    "category": "공전",
+    "subtitle": "",
+    "department": "RISE사업단",
+    "dept_code": "712",
+    "course_code": "SFA5211",
+    "credits": 3,
+    "professor": "박희성",
+    "section": "00",
+    "eligible_years": [
+      3,
+      4
+    ],
+    "slots": [
+      {
+        "day": 0,
+        "start": "09:30",
+        "end": "15:00",
+        "room": ""
+      },
+      {
+        "day": 1,
+        "start": "09:30",
+        "end": "15:00",
+        "room": ""
+      },
+      {
+        "day": 2,
+        "start": "09:30",
+        "end": "15:00",
+        "room": ""
+      },
+      {
+        "day": 3,
+        "start": "09:30",
+        "end": "15:00",
+        "room": ""
+      },
+      {
+        "day": 4,
+        "start": "09:30",
+        "end": "15:00",
+        "room": ""
+      }
+    ]
+  },
+  {
+    "name": "다중물리해석(USG공유대학 스마트기계설계해석전공 수강가능)",
+    "type": "major",
+    "category": "공전",
+    "subtitle": "",
+    "department": "RISE사업단",
+    "dept_code": "712",
+    "course_code": "SFA5216",
+    "credits": 3,
+    "professor": "김석호",
+    "section": "00",
+    "eligible_years": [
+      3,
+      4
+    ],
+    "slots": [
+      {
+        "day": 0,
+        "start": "13:30",
+        "end": "16:30",
+        "room": "99999"
+      },
+      {
+        "day": 1,
+        "start": "14:00",
+        "end": "16:30",
+        "room": ""
+      },
+      {
+        "day": 2,
+        "start": "14:00",
+        "end": "16:30",
+        "room": ""
+      },
+      {
+        "day": 3,
+        "start": "14:00",
+        "end": "16:30",
+        "room": ""
+      },
+      {
+        "day": 4,
+        "start": "14:00",
+        "end": "16:30",
+        "room": ""
+      }
+    ]
+  },
+  {
+    "name": "로봇프로젝트설계Ⅰ(USG공유대학 지능로봇 전공 수강가능)",
+    "type": "major",
+    "category": "공전",
+    "subtitle": "",
+    "department": "RISE사업단",
+    "dept_code": "712",
+    "course_code": "SFA5307",
+    "credits": 3,
+    "professor": "정원지",
+    "section": "00",
+    "eligible_years": [
+      3,
+      4
+    ],
+    "slots": [
+      {
+        "day": 0,
+        "start": "09:30",
+        "end": "15:00",
+        "room": ""
+      },
+      {
+        "day": 1,
+        "start": "09:30",
+        "end": "15:00",
+        "room": ""
+      },
+      {
+        "day": 2,
+        "start": "09:30",
+        "end": "15:00",
+        "room": ""
+      },
+      {
+        "day": 3,
+        "start": "09:30",
+        "end": "15:00",
+        "room": ""
+      },
+      {
+        "day": 4,
+        "start": "09:30",
+        "end": "15:00",
+        "room": ""
+      }
+    ]
+  },
+  {
+    "name": "로봇캡스톤디자인(USG공유대학 지능로봇 전공 수강가능)",
+    "type": "major",
+    "category": "공전",
+    "subtitle": "",
+    "department": "RISE사업단",
+    "dept_code": "712",
+    "course_code": "SFA5317",
+    "credits": 3,
+    "professor": "홍대선",
+    "section": "00",
+    "eligible_years": [
+      4
+    ],
+    "slots": [
+      {
+        "day": 0,
+        "start": "09:30",
+        "end": "15:00",
+        "room": ""
+      },
+      {
+        "day": 1,
+        "start": "09:30",
+        "end": "15:00",
+        "room": ""
+      },
+      {
+        "day": 2,
+        "start": "09:30",
+        "end": "12:00",
+        "room": ""
+      }
+    ]
+  },
+  {
+    "name": "자료구조및알고리즘(USG공유대학 스마트제조ICT 전공 수강가능)",
+    "type": "major",
+    "category": "공전",
+    "subtitle": "",
+    "department": "RISE사업단",
+    "dept_code": "712",
+    "course_code": "SFA5403",
+    "credits": 3,
+    "professor": "안동혁",
+    "section": "00",
+    "eligible_years": [
+      3,
+      4
+    ],
+    "slots": [
+      {
+        "day": 0,
+        "start": "09:30",
+        "end": "12:00",
+        "room": ""
+      },
+      {
+        "day": 1,
+        "start": "09:30",
+        "end": "12:00",
+        "room": ""
+      },
+      {
+        "day": 2,
+        "start": "09:30",
+        "end": "12:00",
+        "room": ""
+      },
+      {
+        "day": 3,
+        "start": "09:30",
+        "end": "12:00",
+        "room": ""
+      },
+      {
+        "day": 4,
+        "start": "09:30",
+        "end": "12:00",
+        "room": ""
+      }
+    ]
+  },
+  {
+    "name": "인공지능원론(USG공유대학 스마트제조ICT 전공 수강가능)",
+    "type": "major",
+    "category": "공전",
+    "subtitle": "",
+    "department": "RISE사업단",
+    "dept_code": "712",
+    "course_code": "SFA5431",
+    "credits": 3,
+    "professor": "강동현",
+    "section": "00",
+    "eligible_years": [
+      3,
+      4
+    ],
+    "slots": [
+      {
+        "day": 0,
+        "start": "09:30",
+        "end": "12:00",
+        "room": ""
+      },
+      {
+        "day": 1,
+        "start": "09:30",
+        "end": "12:00",
+        "room": ""
+      },
+      {
+        "day": 2,
+        "start": "09:30",
+        "end": "12:00",
+        "room": ""
+      },
+      {
+        "day": 3,
+        "start": "09:30",
+        "end": "12:00",
+        "room": ""
+      },
+      {
+        "day": 4,
+        "start": "09:30",
+        "end": "12:00",
+        "room": ""
+      }
+    ]
+  },
+  {
+    "name": "빅데이터응용(USG공유대학 스마트제조ICT 전공 수강가능)",
+    "type": "major",
+    "category": "공전",
+    "subtitle": "",
+    "department": "RISE사업단",
+    "dept_code": "712",
+    "course_code": "SFA5432",
+    "credits": 3,
+    "professor": "안동혁",
+    "section": "00",
+    "eligible_years": [
+      3,
+      4
+    ],
+    "slots": [
+      {
+        "day": 0,
+        "start": "14:00",
+        "end": "16:30",
+        "room": ""
+      },
+      {
+        "day": 1,
+        "start": "14:00",
+        "end": "16:30",
+        "room": ""
+      },
+      {
+        "day": 2,
+        "start": "14:00",
+        "end": "16:30",
+        "room": ""
+      },
+      {
+        "day": 3,
+        "start": "14:00",
+        "end": "16:30",
+        "room": ""
+      },
+      {
+        "day": 4,
+        "start": "14:00",
+        "end": "16:30",
+        "room": ""
+      }
+    ]
+  },
+  {
+    "name": "국가지방계약법과민주주의(USG공유대학 공동체혁신 전공 수강가능)",
+    "type": "major",
+    "category": "공전",
+    "subtitle": "",
+    "department": "RISE사업단",
+    "dept_code": "712",
+    "course_code": "SFA5514",
+    "credits": 3,
+    "professor": "김민혜",
+    "section": "00",
+    "eligible_years": [
+      3,
+      4
+    ],
+    "slots": [
+      {
+        "day": 0,
+        "start": "09:30",
+        "end": "12:00",
+        "room": ""
+      },
+      {
+        "day": 1,
+        "start": "09:30",
+        "end": "12:00",
+        "room": ""
+      },
+      {
+        "day": 2,
+        "start": "09:30",
+        "end": "12:00",
+        "room": ""
+      },
+      {
+        "day": 3,
+        "start": "09:30",
+        "end": "12:00",
+        "room": ""
+      },
+      {
+        "day": 4,
+        "start": "09:30",
+        "end": "12:00",
+        "room": ""
+      }
+    ]
+  },
+  {
+    "name": "스마트도시‧사업관리(USG공유대학 스마트도시·건설 전공 수강가능)",
+    "type": "major",
+    "category": "공전",
+    "subtitle": "",
+    "department": "RISE사업단",
+    "dept_code": "712",
+    "course_code": "SFA5606",
+    "credits": 3,
+    "professor": "박경훈",
+    "section": "00",
+    "eligible_years": [
+      3,
+      4
+    ],
+    "slots": [
+      {
+        "day": 0,
+        "start": "09:30",
+        "end": "12:00",
+        "room": ""
+      },
+      {
+        "day": 1,
+        "start": "09:30",
+        "end": "12:00",
+        "room": ""
+      },
+      {
+        "day": 2,
+        "start": "09:30",
+        "end": "12:00",
+        "room": ""
+      },
+      {
+        "day": 3,
+        "start": "09:30",
+        "end": "12:00",
+        "room": ""
+      },
+      {
+        "day": 4,
+        "start": "09:30",
+        "end": "12:00",
+        "room": ""
+      }
+    ]
+  },
+  {
+    "name": "스마트도시환경‧인프라공학(USG공유대학 스마트도시·건설 전공 수강가능)",
+    "type": "major",
+    "category": "공전",
+    "subtitle": "",
+    "department": "RISE사업단",
+    "dept_code": "712",
+    "course_code": "SFA5608",
+    "credits": 3,
+    "professor": "이흥규",
+    "section": "00",
+    "eligible_years": [
+      3,
+      4
+    ],
+    "slots": [
+      {
+        "day": 0,
+        "start": "14:00",
+        "end": "16:30",
+        "room": ""
+      },
+      {
+        "day": 1,
+        "start": "14:00",
+        "end": "16:30",
+        "room": ""
+      },
+      {
+        "day": 2,
+        "start": "14:00",
+        "end": "16:30",
+        "room": ""
+      },
+      {
+        "day": 3,
+        "start": "14:00",
+        "end": "16:30",
+        "room": ""
+      },
+      {
+        "day": 4,
+        "start": "14:00",
+        "end": "16:30",
+        "room": ""
+      }
+    ]
+  },
+  {
+    "name": "저탄소그린에너지공학실험I(USG공유대학 저탄소그린에너지 전공 수강가능)",
+    "type": "major",
+    "category": "공전",
+    "subtitle": "",
+    "department": "RISE사업단",
+    "dept_code": "712",
+    "course_code": "SFA5811",
+    "credits": 3,
+    "professor": "정대운",
+    "section": "00",
+    "eligible_years": [
+      3,
+      4
+    ],
+    "slots": [
+      {
+        "day": 0,
+        "start": "14:00",
+        "end": "16:30",
+        "room": ""
+      },
+      {
+        "day": 1,
+        "start": "14:00",
+        "end": "16:30",
+        "room": ""
+      },
+      {
+        "day": 2,
+        "start": "14:00",
+        "end": "16:30",
+        "room": ""
+      },
+      {
+        "day": 3,
+        "start": "14:00",
+        "end": "16:30",
+        "room": ""
+      },
+      {
+        "day": 4,
+        "start": "14:00",
+        "end": "16:30",
+        "room": ""
+      }
+    ]
+  },
+  {
+    "name": "해외어학연수II",
+    "type": "자유선택",
+    "category": "자유선택",
+    "subtitle": "",
+    "department": "",
+    "dept_code": "",
+    "course_code": "OSA0205",
+    "credits": 3,
+    "professor": "배경진",
+    "section": "00",
+    "eligible_years": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "gubun_label": "학부자유선택",
+    "slots": []
+  },
+  {
+    "name": "전력산업실무(KPX유니온 학점과정 참여자 대상학생)",
+    "type": "자유선택",
+    "category": "자유선택",
+    "subtitle": "",
+    "department": "",
+    "dept_code": "",
+    "course_code": "OSA0308",
+    "credits": 2,
+    "professor": "강사",
+    "section": "00",
+    "eligible_years": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "gubun_label": "학부자유선택",
+    "slots": []
+  },
+  {
+    "name": "표준현장실습1",
+    "type": "자유선택",
+    "category": "자유선택",
+    "subtitle": "",
+    "department": "",
+    "dept_code": "",
+    "course_code": "OSA0312",
+    "credits": 3,
+    "professor": "김미연",
+    "section": "00",
+    "eligible_years": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "gubun_label": "학부자유선택",
+    "slots": []
+  },
+  {
+    "name": "LINC+캡스톤디자인Ⅱ",
+    "type": "자유선택",
+    "category": "자유선택",
+    "subtitle": "",
+    "department": "",
+    "dept_code": "",
+    "course_code": "OSA0412",
+    "credits": 3,
+    "professor": "이상필",
+    "section": "00",
+    "eligible_years": [
+      3,
+      4
+    ],
+    "gubun_label": "학부자유선택",
+    "slots": [
+      {
+        "day": 0,
+        "start": "09:30",
+        "end": "12:00",
+        "room": ""
+      },
+      {
+        "day": 1,
+        "start": "09:30",
+        "end": "12:00",
+        "room": ""
+      },
+      {
+        "day": 2,
+        "start": "09:30",
+        "end": "12:00",
+        "room": ""
+      },
+      {
+        "day": 3,
+        "start": "09:30",
+        "end": "12:00",
+        "room": ""
+      },
+      {
+        "day": 4,
+        "start": "09:30",
+        "end": "12:00",
+        "room": ""
+      }
+    ]
+  },
+  {
+    "name": "LINC+캡스톤디자인기초2",
+    "type": "자유선택",
+    "category": "자유선택",
+    "subtitle": "",
+    "department": "",
+    "dept_code": "",
+    "course_code": "OSA0413",
+    "credits": 0,
+    "professor": "이상필",
+    "section": "00",
+    "eligible_years": [
+      3,
+      4
+    ],
+    "gubun_label": "학부자유선택",
+    "slots": []
+  },
+  {
+    "name": "LINC+캡스톤디자인기초1",
+    "type": "자유선택",
+    "category": "자유선택",
+    "subtitle": "",
+    "department": "",
+    "dept_code": "",
+    "course_code": "OSA0416",
+    "credits": 0,
+    "professor": "신용찬",
+    "section": "00",
+    "eligible_years": [
+      3,
+      4
+    ],
+    "gubun_label": "학부자유선택",
+    "slots": []
+  },
+  {
+    "name": "현장실습1(C-LeGo)",
+    "type": "자유선택",
+    "category": "자유선택",
+    "subtitle": "",
+    "department": "",
+    "dept_code": "",
+    "course_code": "OSA0422",
+    "credits": 3,
+    "professor": "김미연",
+    "section": "00",
+    "eligible_years": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "gubun_label": "학부자유선택",
+    "slots": []
+  },
+  {
+    "name": "현장실습3(C-LeGo)",
+    "type": "자유선택",
+    "category": "자유선택",
+    "subtitle": "",
+    "department": "",
+    "dept_code": "",
+    "course_code": "OSA0423",
+    "credits": 6,
+    "professor": "김미연",
+    "section": "00",
+    "eligible_years": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "gubun_label": "학부자유선택",
+    "slots": []
+  },
+  {
+    "name": "LINC+캡스톤디자인Ⅰ",
+    "type": "자유선택",
+    "category": "자유선택",
+    "subtitle": "",
+    "department": "",
+    "dept_code": "",
+    "course_code": "OSA0615",
+    "credits": 3,
+    "professor": "신용찬",
+    "section": "00",
+    "eligible_years": [
+      3,
+      4
+    ],
+    "gubun_label": "학부자유선택",
+    "slots": [
+      {
+        "day": 0,
+        "start": "09:30",
+        "end": "12:00",
+        "room": ""
+      },
+      {
+        "day": 1,
+        "start": "09:30",
+        "end": "12:00",
+        "room": ""
+      },
+      {
+        "day": 2,
+        "start": "09:30",
+        "end": "12:00",
+        "room": ""
+      },
+      {
+        "day": 3,
+        "start": "09:30",
+        "end": "12:00",
+        "room": ""
+      },
+      {
+        "day": 4,
+        "start": "09:30",
+        "end": "12:00",
+        "room": ""
+      }
+    ]
+  }
+]

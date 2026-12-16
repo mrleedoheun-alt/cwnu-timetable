@@ -1,0 +1,463 @@
+/* ==============================
+   Generate page layout
+   ============================== */
+.gen-grid {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 20px;
+  align-items: start;
+}
+
+.gen-right {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.gen-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+/* ==============================
+   Course Browser
+   ============================== */
+.course-browser {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.course-browser .card-head {
+  padding: 18px 20px 16px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 0;
+}
+
+/* 검색창 */
+.browser-search {
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+.browser-search input {
+  width: 100%;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  padding: 9px 13px;
+  font-size: 14px;
+  font-family: inherit;
+  outline: none;
+  background: #fff;
+  transition: border-color 0.15s;
+}
+
+.browser-search input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(229, 76, 76, 0.1);
+}
+
+/* 2단 필터 pill 영역 */
+.filter-section {
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--line);
+  background: #f8faff;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.filter-row {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.filter-row.sub-row {
+  padding-top: 8px;
+  border-top: 1px dashed #dde4f5;
+}
+
+.filter-row.hidden {
+  display: none;
+}
+
+/* pill 버튼 공통 */
+.filter-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: #fff;
+  border: 1.5px solid var(--line);
+  border-radius: 20px;
+  padding: 5px 13px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.15s;
+  line-height: 1;
+}
+
+.filter-pill:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: var(--primary-light);
+}
+
+/* 대분류 active */
+.filter-pill.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+
+.filter-pill.active .pill-count {
+  background: rgba(255, 255, 255, 0.25);
+  color: #fff;
+}
+
+/* 세부분류 active (연한 파란색) */
+.filter-pill.sub.active {
+  background: var(--primary-light);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.filter-pill.sub.active .pill-count {
+  background: rgba(229, 76, 76, 0.15);
+  color: var(--primary);
+}
+
+/* 학과 pills 행 — 가로 스크롤 */
+.filter-row.dept-row {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+.filter-row.dept-row::-webkit-scrollbar { height: 4px; }
+.filter-row.dept-row::-webkit-scrollbar-track { background: transparent; }
+.filter-row.dept-row::-webkit-scrollbar-thumb { background: var(--line); border-radius: 4px; }
+
+/* 숫자 뱃지 */
+.pill-count {
+  background: #edf0fa;
+  color: #8898c8;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 10px;
+  transition: all 0.15s;
+}
+
+.browser-meta {
+  padding: 8px 20px;
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 600;
+  background: #f8faff;
+  border-bottom: 1px solid var(--line);
+}
+
+.course-list {
+  overflow-y: auto;
+  max-height: 560px;
+}
+
+.course-list-empty {
+  padding: 32px 20px;
+  color: var(--muted);
+  font-size: 14px;
+  text-align: center;
+  line-height: 1.7;
+}
+
+/* ── Course Card ── */
+.course-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 20px;
+  border-bottom: 1px solid #fff5f5;
+  transition: background 0.1s;
+  cursor: default;
+}
+
+.course-card:last-child {
+  border-bottom: none;
+}
+
+.course-card:hover {
+  background: #f8faff;
+}
+
+.course-card.added {
+  background: #f0f5ff;
+}
+
+.course-card-left {
+  flex: 1;
+  min-width: 0;
+}
+
+.course-card-name {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--text);
+  margin-bottom: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.course-card-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--muted);
+  flex-wrap: wrap;
+  margin-bottom: 3px;
+}
+
+.course-card-time {
+  font-size: 12px;
+  color: #6a7a9a;
+  font-weight: 600;
+}
+
+/* Category badges */
+.cat-badge {
+  font-size: 11px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 10px;
+}
+
+.cat-badge.cat-req        { background: #ffd6d6; color: #8b0000; }
+.cat-badge.cat-elec       { background: #ffdfc8; color: #7a3000; }
+.cat-badge.cat-fusion-req { background: #ffe8e8; color: #7b0000; }
+.cat-badge.cat-fusion     { background: #ffd6f0; color: #7a0050; }
+.cat-badge.cat-basic      { background: #d6f5d6; color: #1b5e20; }
+.cat-badge.cat-balance    { background: #c8e8ff; color: #0d3c6e; }
+.cat-badge.cat-expand     { background: #e8d6ff; color: #4c1d95; }
+.cat-badge.cat-free       { background: #d6fff5; color: #004d38; }
+.cat-badge.cat-other      { background: #f0f0f0; color: #555; }
+
+.sub-badge {
+  font-size: 11px;
+  font-weight: 600;
+  color: #8898c8;
+}
+
+/* 학과 뱃지 (전공 카드용) */
+.dept-badge {
+  font-size: 11px;
+  font-weight: 700;
+  background: #fff5f5;
+  color: #e54c4c;
+  padding: 2px 7px;
+  border-radius: 8px;
+}
+
+/* 학년 뱃지 */
+.year-badge {
+  font-size: 11px;
+  font-weight: 700;
+  background: #fff8e6;
+  color: #a07000;
+  padding: 2px 7px;
+  border-radius: 8px;
+}
+
+.prof-text {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.credit-text {
+  font-size: 12px;
+  font-weight: 700;
+  color: #4a6aaa;
+}
+
+.haksu-text {
+  font-size: 11px;
+  color: #888;
+  font-family: 'SF Mono', 'Consolas', monospace;
+  background: #f3f4f6;
+  border-radius: 4px;
+  padding: 1px 5px;
+}
+
+.cip-haksu {
+  font-family: 'SF Mono', 'Consolas', monospace;
+  font-size: 13px;
+  color: #555;
+  background: #f3f4f6;
+  border-radius: 5px;
+  padding: 2px 7px;
+  letter-spacing: 0.05em;
+}
+
+/* ── 온라인 강의 하단 바 ── */
+.online-bar {
+  margin-top: 8px;
+  padding: 8px 12px 10px;
+  background: #f5f7fa;
+  border: 1px solid #e3e6eb;
+  border-radius: 10px;
+}
+.online-bar-mini {
+  padding: 6px 8px 8px;
+  margin-top: 6px;
+  border-radius: 8px;
+}
+.online-bar-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: #888;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.online-bar-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.online-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  border: 1.5px solid;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: filter 0.1s;
+  user-select: none;
+}
+.online-chip:hover { filter: brightness(0.93); }
+.online-chip-name { font-weight: 700; }
+.online-chip-sep  { opacity: 0.5; font-size: 10px; }
+.online-chip-cr   { font-size: 11px; opacity: 0.8; }
+.online-chip-retake { font-size: 11px; }
+.online-bar-mini .online-chip { font-size: 11px; padding: 3px 8px; }
+
+/* Add button */
+.add-btn {
+  flex-shrink: 0;
+  background: var(--primary-light);
+  color: var(--primary);
+  border: none;
+  border-radius: 8px;
+  padding: 7px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+
+.add-btn:hover {
+  background: var(--primary);
+  color: #fff;
+}
+
+.add-btn.added {
+  background: #e3f7df;
+  color: #2a7a1a;
+}
+
+.add-btn.added:hover {
+  background: #ffd8d8;
+  color: #c03030;
+}
+
+/* ==============================
+   Selected course list
+   ============================== */
+.selected-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 48px;
+}
+
+.selected-list.empty {
+  font-size: 13px;
+  color: var(--muted);
+  padding: 8px 2px;
+}
+
+.selected-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #f8faff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+.selected-item-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.selected-item-name {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.selected-item-meta {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.remove-btn {
+  background: #ffe0e0;
+  color: #c03030;
+  border: none;
+  border-radius: 6px;
+  width: 26px;
+  height: 26px;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-family: inherit;
+  transition: background 0.15s;
+}
+
+.remove-btn:hover {
+  background: #ffc0c0;
+}
+
+/* ==============================
+   Mini timetable container
+   ============================== */
+.mini-tt-container {
+  overflow-x: hidden;
+  width: 100%;
+}
+

@@ -1,0 +1,33 @@
+{
+  "users": {
+    "20233065": {
+      "studentId": "20233065",
+      "department": "정보통신공학과",
+      "passwordHash": "9db0ecf5aa0e874602797f69d9fd34d8:0e01db21e6675da4ee99fb041f28516365902b397e10d3a5781900546816ab00",
+      "shareTimetable": false,
+      "friends": [],
+      "friendRequestsSent": [],
+      "friendRequestsReceived": [],
+      "state": {
+        "studentId": "20233065",
+        "department": "정보통신공학과",
+        "year": "2023",
+        "semester": "1학기",
+        "totalCredits": 0,
+        "prevGpa": 3.6,
+        "appliedCredits": 0,
+        "maxCredits": 20,
+        "timetables": {},
+        "courses": [],
+        "completedCourses": [],
+        "excludedCourses": [],
+        "pinnedCourses": [],
+        "retakeCourses": [],
+        "allowRetake": false,
+        "shareTimetable": false
+      },
+      "createdAt": "2026-12-16T19:30:33.461Z",
+      "updatedAt": "2026-12-16T19:30:48.874Z"
+    }
+  }
+}
